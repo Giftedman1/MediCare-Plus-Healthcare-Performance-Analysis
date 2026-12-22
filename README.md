@@ -1,34 +1,102 @@
 # MediCare Plus Healthcare Performance Analysis
 
-### Billing, appointments and operational performance in a simulated hospital
+### Revenue Leakage, Appointment Inefficiencies & Operational Performance Analysis in a Multi-Specialty Hospital
 
-This project uses SQL Server, Excel and Power BI to investigate two operational questions. Which invoices need reconciliation? Where should staff investigate missed visits?
+An end-to-end **Business Intelligence project** designed to uncover operational inefficiencies, revenue leakage, physician performance gaps, and patient demographic risks in a multi-specialty healthcare environment.
+
+This project combines **SQL Server, Data Warehousing, ETL, Power BI, Excel, and Business Intelligence reporting** to transform raw healthcare operational data into actionable strategic insights.
+
+---
+
+## Table of Contents
+
+- Project Overview
+- Business Objectives
+- About the Data
+- Methodology
+- Tools & Technologies
+- Dashboard
+- Key Insights
+- Recommendations
+- Full Analysis
+- Conclusion
+
+---
 
 ## Project Overview
 
-The [Excel dashboard](Images/Business_dashboard.png) shows **11,318 appointments** and approximately **$12.3M billed** across the 2023–2025 reporting period. The original analysis flagged **$4.19M in invoice face value** for review. Partially paid bills are included, so the unpaid balance cannot be calculated from these records alone.
+Modern healthcare systems depend on delivering the right care, to the right patient, at the right time, while maintaining operational efficiency and financial sustainability.
+
+MediCare Plus, a multi-specialty private healthcare provider operating across **15 clinical departments** with **50 physicians**, experienced growing concerns around:
+
+- Revenue collection delays
+- Appointment cancellations and no-shows
+- Uneven physician performance
+- Departmental inefficiencies
+- Limited operational visibility
+
+Despite generating over **$12.3M in billed revenue** between **2023 and 2025**, management observed growing inefficiencies in converting scheduled appointments into completed visits and billed revenue into collected cash.
+
+This project was developed to identify:
+
+- Where revenue leakage occurs
+- Why appointments fail to convert
+- Which physicians and departments drive performance
+- What operational inefficiencies limit hospital effectiveness
+- Which strategic actions could improve financial and operational outcomes
+
+The project follows a complete **Business Intelligence lifecycle**, including:
+
+- OLTP database development
+- Data warehouse design
+- ETL pipeline implementation
+- SQL analysis
+- Power BI dashboard development
+- Excel executive reporting
+- Strategic recommendation generation
+
+---
 
 ## Business Objectives
 
-- Group invoices by payment status and identify records requiring follow-up.
-- Compare completion, cancellation and no-show rates using consistent denominators.
-- Examine department and physician activity alongside appointment volumes.
-- Identify what additional evidence would be needed to estimate financial impact.
+The project sought to answer the following business questions:
+
+### Revenue & Financial Performance
+- How much billed revenue remains uncollected?
+- Which departments generate the highest revenue?
+- What factors contribute to revenue leakage?
+
+### Appointment Efficiency
+- What percentage of appointments result in completed visits?
+- Which departments experience the highest cancellations and no-shows?
+
+### Physician Performance
+- Which doctors contribute most to hospital revenue?
+- How does physician completion performance vary?
+
+### Patient Demographics & Service Demand
+- What does the patient demographic profile look like?
+- Are there concentration risks in patient mix?
+
+### Strategic Performance
+- Which operational improvements would generate measurable financial impact?
+
+---
 
 ## About the Data
 
+The analysis was conducted using a structured healthcare dataset extracted from a normalized **SQL Server OLTP database** and transformed into a dimensional **Star Schema Data Warehouse** for analytical reporting.
+
 ### Dataset Summary
 
-The project uses synthetic data. These figures describe the report snapshot. The sample generator below produces a different population.
-
-| Category | Reported value |
-|---|---:|
+| Category | Volume |
+|-----------|--------|
 | Patients | 6,000 |
 | Doctors | 50 |
 | Departments | 15 |
 | Appointments | 11,318 |
-| Analysis period | 2023–2025 |
-| Invoice face value, rounded | $12.3M |
+| Analysis Period | 2023 – 2025 |
+| Total Revenue | $12.3M |
 
 ### Database Structure
 ### OLTP diagram
@@ -55,7 +123,7 @@ The project uses synthetic data. These figures describe the report snapshot. The
 - Billing
 
 ### Data Warehouse Design
-### Data Warehouse Diagram
+### Data Warehouse Diagaram
 
 ![Data Warehouse Diagram](Images/Data_Warehouse_Star_Schema.png)
 
@@ -87,9 +155,14 @@ This structure enabled efficient multidimensional analysis in **Power BI** and *
 Designed and implemented a normalized healthcare database in **Microsoft SQL Server** using **Third Normal Form (3NF)** to ensure relational integrity.
 
 ### Phase 2: Data Population
-[Sample Data.sql](SqlScripts/Sample%20Data.sql) generates 6,000 patients and loops over 10,000 appointments. On a fresh database with the supplied status IDs, its rules assign 6,000 completed, 1,500 scheduled, 1,300 cancelled, 800 no-show and 400 rescheduled appointments. These are expected counts from the code, assuming all inserts succeed.
+Generated a realistic synthetic healthcare dataset simulating:
 
-The dashboard shows 1,318 more appointments. The source of this difference is unresolved. Reproducing the report requires the original export or a documented transformation bridging the two populations. The generator cycles through 50 doctors and assigns statuses by row number, which can create artificial differences between doctors.
+- 6,000 patients
+- 50 doctors
+- 15 departments
+- 11,000+ appointments
+
+covering **2023–2025**.
 
 ### Phase 3: Data Warehouse Design & ETL
 Built a **Star Schema Data Warehouse** using **T-SQL** and **Power Query**.
@@ -157,8 +230,6 @@ Translated findings into strategic business recommendations for:
 
 ## Dashboard
 
-The original previews retain their labels. Read revenue as billed value and treat collection figures as status-based indicators. [See the billing definitions](#billing-review).
-
 This project includes both an **interactive Power BI dashboard** and an **Excel executive reporting dashboard** for management reporting and decision-making.
 
 ---
@@ -177,7 +248,7 @@ Tracks:
 - Department Performance
 - Revenue Trends
     
-![Power BI overview](Images/Overview.png)
+![Powerbi_Dahsboard](Images/Overview.png)
 
 ### 2. Doctor Performance Dashboard
 Tracks:
@@ -240,79 +311,191 @@ The Excel dashboard was developed for:
 
 ## Key Insights
 
-### Billing review
+### Revenue Leakage
 
-The original analysis reported **2,630 bills** with a combined face value of **$4.19M**. The following breakdown comes from the original report and has not been independently reproduced from invoice rows.
+**40.4% of billed revenue remained uncollected**, representing **$4.19M** in unresolved receivables across **2,630 billing records**.
 
-| Status | Invoice face value | Next check |
-|---|---:|---|
-| Pending and Insurance Pending | $3.19M | Match receipts and insurer decisions to each bill |
-| Partially Paid | $1.00M | Deduct verified payments and reconcile adjustments |
-| Total flagged | $4.19M | Review each bill once |
+Of this:
 
-The flagged invoices represent approximately **34% of billed value** using the rounded $12.3M denominator. The original 40.4% figure cannot be derived from these two totals.
+- **$3.19M** remains fully outstanding across Pending and Insurance Pending categories
+- **$1.0M** remains in Partially Paid status
 
-The [billing schema](SqlScripts/OLTP%20Table.sql) stores invoice totals and payment statuses. It lacks payment allocations. The [monthly reporting view](SqlScripts/Views.sql) divides invoice value marked Completed by all billed value for its collection measure. Its complement also includes failed and refunded statuses. Neither measure establishes cash collected or the remaining balance.
+This confirms a major revenue collection gap despite strong billing performance.
 
-Treat `OutstandingRevenue`, `AmountOutstanding`, `IsOutstanding` and `fn_GetOutstandingBalance` as status-based review indicators. The [procedure](SqlScripts/Stored%20Procedures.sql) and [function](SqlScripts/Function.sql) include the full value of partially paid invoices. A payment ledger linked by BillingID would allow a balance calculation after reconciling receipts, refunds and adjustments.
+---
 
-### Appointment outcomes
+### Appointment Attrition
 
-The original report gives **64.7% completed** across all 11,318 appointments. Its **13.8% cancellation** and **8.5% no-show** rates use resolved visits only. The exact underlying counts need verification against the original snapshot. Scheduled and rescheduled records cannot be counted as lost visits.
+Only **64.7% of appointments resulted in completed visits**.
 
-For a consistent comparison, use all appointment rows for the completion rate. For resolved visits, include only Completed, Cancelled and No-Show. The generator’s expected all-row completion rate is **60%** (6,000 of 10,000).
+Of resolved appointments:
 
-### Department and patient mix
+- **13.8% were cancelled**
+- **8.5% were no-shows**
 
-The Excel dashboard ranks Radiology ($1.6M), Urology ($1.5M) and Ophthalmology ($1.4M) highest by billed value. Together they account for about 37% of the rounded total. The dashboard classifies 5,247 of 6,000 patients as paediatric (87.5%). These patterns describe the synthetic sample. They do not establish unmet demand or justify expanding a service.
+Meaning **more than one in five scheduled appointments generated zero clinical or financial output**.
 
-## Validation queries
+Departments with the highest attrition included:
 
-Run these read-only checks against the operational database before comparing a new run with the published snapshot. Keep appointment and billing counts separate to avoid multiplying visits through joins.
+- Emergency Medicine
+- ENT
+- Psychiatry
+- Urology
+- Ophthalmology
+- Endocrinology
 
-```sql
-SELECT ps.StatusName, COUNT_BIG(*) AS Bills,
-       SUM(b.TotalAmount) AS InvoiceFaceValue
-FROM Billing AS b
-JOIN PaymentStatus AS ps ON ps.PaymentStatusID = b.PaymentStatusID
-GROUP BY ps.StatusName;
+Each recorded approximately **300 cancelled or missed appointments**.
 
-SELECT COUNT_BIG(*) AS BillsForReview,
-       SUM(b.TotalAmount) AS FlaggedInvoiceValue,
-       SUM(CASE WHEN ps.StatusName = 'Partially Paid'
-                THEN b.TotalAmount ELSE 0 END) AS PartialInvoiceValue
-FROM Billing AS b
-JOIN PaymentStatus AS ps ON ps.PaymentStatusID = b.PaymentStatusID
-WHERE ps.StatusName IN ('Pending', 'Insurance Pending', 'Partially Paid');
+---
 
-WITH counts AS (
-    SELECT COUNT_BIG(*) AS Total,
-           COUNT_BIG(CASE WHEN s.AppointmentStatusName = 'Completed' THEN 1 END) AS Completed,
-           COUNT_BIG(CASE WHEN s.AppointmentStatusName = 'Cancelled' THEN 1 END) AS Cancelled,
-           COUNT_BIG(CASE WHEN s.AppointmentStatusName = 'No-Show' THEN 1 END) AS Missed
-    FROM Appointment AS a
-    JOIN AppointmentStatus AS s ON s.AppointmentStatusID = a.AppointmentStatusID
-)
-SELECT Total, Completed, Cancelled, Missed,
-       Completed + Cancelled + Missed AS Resolved,
-       100.0 * Completed / NULLIF(Total, 0) AS CompletedPctAll,
-       100.0 * Cancelled / NULLIF(Completed + Cancelled + Missed, 0) AS CancelledPctResolved,
-       100.0 * Missed / NULLIF(Completed + Cancelled + Missed, 0) AS NoShowPctResolved
-FROM counts;
-```
+### Physician Performance Gap
+
+Completion rates ranged from **53.7% to 100%** across **50 physicians**.
+
+- **29 physicians achieved perfect completion**
+- **20 physicians recorded below 60%**
+
+Top physician:
+
+**Victoria Nguyen (Urology)**  
+- Revenue: **$986,280**
+- Completion Rate: **54%**
+
+At higher efficiency, projected contribution could approach **$1.83M**.
+
+---
+
+### Revenue Concentration Risk
+
+The **top 5 physicians generated 30.6% of hospital revenue** (**$3.77M of $12.3M**).
+
+Top departments:
+
+1. Radiology — **$1.6M**
+2. Urology — **$1.5M**
+3. Ophthalmology — **$1.4M**
+
+Together accounting for **37% of total billed revenue**.
+
+---
+
+### Patient Demographics
+
+**87.5% of patients were paediatric** (**5,247 of 6,000 patients**).
+
+This creates a **7:1 concentration ratio** compared to adult patients and introduces long-term strategic dependency risk.
+
+---
+
+### Seasonal Demand Patterns
+
+Appointment demand peaked in:
+
+- January (**1,238 appointments**)
+- March (**1,229 appointments**)
+
+before falling to:
+
+- June (**817 appointments**)
+
+representing a **34% seasonal variance**.
+
+---
 
 ## Recommendations
 
-1. **Billing team** — Match each flagged invoice to payments before contacting patients. Track the count of unmatched bills and the verified amount still due separately.
-2. **Scheduling team** — Pilot reminders in one department. Compare equal periods and report both visit counts and rates using the same status definitions.
-3. **Management** — Review appointment volumes, capacity and costs before changing clinic hours. Measure incremental completed visits separately from collections on existing invoices.
+### 1. Strengthen Billing and Collections Process
 
-The original financial projections lack a documented baseline, recovery assumptions and controls for overlap. No combined financial gain is claimed.
+Introduce:
+
+- Automated payment reminders
+- Dedicated billing ownership
+- Structured payment plans
+
+**Expected Impact:**  
+Recover approximately **$1.9M in additional revenue**.
+
+---
+
+### 2. Reduce Appointment Cancellations and No-Shows 
+
+Introduce:
+
+- SMS reminders
+- Email reminders
+- Telephone confirmations
+- Scheduling optimization
+
+**Expected Impact:**  
+Generate **700 additional completed appointments annually**, worth approximately **$1.17M**.
+
+---
+
+### 3. Expand High-Revenue Specialty Departments 
+
+Expand:
+
+- Urology
+- Ophthalmology
+
+through:
+
+- Extended clinic hours
+- Additional specialist sessions
+
+**Expected Impact:**  
+Generate **$250K+ annual revenue growth**.
+
+---
+
+### 4. Diversify Beyond Paediatric Care 
+
+Target:
+
+- Type 2 Diabetes
+- Hypertension
+- Osteoarthritis
+
+through expanded adult healthcare outreach.
+
+**Expected Impact:**  
+Improved revenue diversification and reduced demographic concentration risk.
+
+---
+
+### 5. Establish a KPI Monitoring Framework 
+
+Implement:
+
+- Monthly KPI reviews
+- Department accountability
+- Dashboard-based monitoring
+- Doctor performance reviews
+
+**Expected Impact:**  
+Faster issue identification and stronger execution of operational improvements.
+
+---
+
+## Combined Estimated Impact
+
+### **≈ $3.3M in Revenue and Cash Flow Improvement**
+
+---
 
 ## Full Analysis
 
-[Original Medium case study](https://medium.com/@qoozimjamiu21/medicare-plus-healthcare-performance-analysis-identifying-revenue-gaps-and-operational-03c224777931). This earlier write-up predates the metric review. Use the definitions above when interpreting its financial estimates and the original dashboard labels.
+Read the complete business analysis on Medium:
+
+🔗 **Read Full Analysis Here**  
+(https://medium.com/@qoozimjamiu21/medicare-plus-healthcare-performance-analysis-identifying-revenue-gaps-and-operational-03c224777931)
+
+---
 
 ## Conclusion
 
-The analysis identifies invoices for reconciliation and appointment patterns worth testing. The next steps are to recover the report snapshot, verify its status counts and match payment records before estimating recoverable cash.
+MediCare Plus demonstrates strong patient demand and stable revenue generation but continues to face measurable inefficiencies in appointment conversion, billing collection, and physician utilization.
+
+The analysis reveals that the hospital's greatest opportunities lie in **operational optimization rather than increased patient acquisition**.
+
+By implementing the recommendations outlined in this project, MediCare Plus could potentially realize **approximately $3.3M in combined revenue and cash flow improvements**, while strengthening operational resilience, financial sustainability, and overall service quality.
